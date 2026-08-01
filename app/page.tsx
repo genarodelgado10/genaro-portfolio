@@ -24,7 +24,8 @@ const copy = {
       "Information Technology student at UTEC, currently working full-time at Tata Consultancy Services. I have practical experience with Python, machine learning, data preparation and backend development.",
     availability: "Currently at Tata Consultancy Services",
     primaryCta: "View projects",
-    emailCta: "Email me",
+    emailCta: "Copy email",
+    emailCopied: "Email copied",
     cvCta: "Download CV",
     currentLabel: "CURRENT",
     currentCompany: "Tata Consultancy Services",
@@ -99,7 +100,7 @@ const copy = {
     contactKicker: "06 / Contact",
     contactTitle: "Contact",
     contactBody: "You can reach me by email or connect with me on LinkedIn and GitHub.",
-    contactEmail: "Send an email",
+    contactEmail: "Copy email",
     contactLinkedin: "Connect on LinkedIn",
     contactGithub: "View GitHub",
     footer: "© 2026 Genaro Delgado",
@@ -115,7 +116,8 @@ const copy = {
       "Estudiante de Tecnologías de la Información en UTEC, actualmente trabajando full-time en Tata Consultancy Services. Tengo experiencia práctica con Python, machine learning, preparación de datos y desarrollo backend.",
     availability: "Actualmente en Tata Consultancy Services",
     primaryCta: "Ver proyectos",
-    emailCta: "Escribime",
+    emailCta: "Copiar email",
+    emailCopied: "Email copiado",
     cvCta: "Descargar CV",
     currentLabel: "ACTUALMENTE",
     currentCompany: "Tata Consultancy Services",
@@ -190,7 +192,7 @@ const copy = {
     contactKicker: "06 / Contacto",
     contactTitle: "Contacto",
     contactBody: "Podés contactarme por email o conectar conmigo en LinkedIn y GitHub.",
-    contactEmail: "Enviar un email",
+    contactEmail: "Copiar email",
     contactLinkedin: "Conectar en LinkedIn",
     contactGithub: "Ver GitHub",
     footer: "© 2026 Genaro Delgado",
@@ -204,6 +206,7 @@ function Arrow() {
 export default function Home() {
   const [language, setLanguage] = useState<Language>("en");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
   const t = copy[language];
 
   useEffect(() => {
@@ -213,6 +216,12 @@ export default function Home() {
   const changeLanguage = (next: Language) => {
     setLanguage(next);
     setMenuOpen(false);
+  };
+
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText("genadelgado23@gmail.com");
+    setEmailCopied(true);
+    window.setTimeout(() => setEmailCopied(false), 2200);
   };
 
   return (
@@ -249,7 +258,7 @@ export default function Home() {
             <p className="hero-body">{t.heroBody}</p>
             <div className="hero-actions">
               <a className="button primary" href="#projects">{t.primaryCta}<span aria-hidden="true">↓</span></a>
-              <a className="button secondary" href={links.email}>{t.emailCta}<Arrow /></a>
+              <button className="button secondary" type="button" onClick={copyEmail}>{emailCopied ? t.emailCopied : t.emailCta}<span aria-hidden="true">{emailCopied ? "✓" : "↗"}</span></button>
               <a className="text-link" href="/Genaro-Delgado-CV.pdf" download>{t.cvCta}<span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -319,7 +328,7 @@ export default function Home() {
 
         <section id="contact" className="contact-section section-shell">
           <p className="section-kicker">{t.contactKicker}</p><h2>{t.contactTitle}</h2><p>{t.contactBody}</p>
-          <div className="contact-actions"><a className="button primary light" href={links.email}>{t.contactEmail}<Arrow /></a><a className="button outline" href={links.linkedin} target="_blank" rel="noreferrer">{t.contactLinkedin}<Arrow /></a><a className="button outline" href={links.github} target="_blank" rel="noreferrer">{t.contactGithub}<Arrow /></a></div>
+          <div className="contact-actions"><button className="button primary light" type="button" onClick={copyEmail}>{emailCopied ? t.emailCopied : t.contactEmail}<span aria-hidden="true">{emailCopied ? "✓" : "↗"}</span></button><a className="button outline" href={links.linkedin} target="_blank" rel="noreferrer">{t.contactLinkedin}<Arrow /></a><a className="button outline" href={links.github} target="_blank" rel="noreferrer">{t.contactGithub}<Arrow /></a></div>
           <a className="email-display" href={links.email}>genadelgado23@gmail.com</a>
         </section>
       </main>

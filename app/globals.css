@@ -54,7 +54,7 @@ img { display: block; max-width: 100%; }
 .hero h1 span { color: var(--blue); }
 .hero-body { max-width: 690px; margin: 30px 0 0; color: #b7c1cb; font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.72; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 38px; }
-.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 18px; padding: 0 21px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; font-weight: 650; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 18px; padding: 0 21px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; font-weight: 650; cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button.primary { border-color: var(--blue); background: var(--blue); color: var(--ink); }
 .button.secondary { background: rgba(255,255,255,.03); }

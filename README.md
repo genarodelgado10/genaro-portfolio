@@ -12,7 +12,7 @@ The site presents professional experience, education, technical capabilities and
 - Vinext/Vite for the local and deployment-compatible build
 - Native CSS for the visual system, responsive layout and motion preferences
 
-No backend or third-party form service is required. Contact actions use a transparent `mailto:` flow.
+No backend or third-party form service is required. Contact buttons copy the public email address to the clipboard, while the visible address keeps a standard `mailto:` link.
 
 ## Getting started
 

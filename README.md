@@ -1,8 +1,8 @@
 # Genaro Delgado — Professional Portfolio
 
-A bilingual professional portfolio for Genaro Delgado, an Information Technology student and junior developer focused on AI, Python, machine learning and backend systems.
+A bilingual professional portfolio for Genaro Delgado, an Information Technology student working full-time at Tata Consultancy Services and focused on AI, Python, machine learning and backend systems.
 
-The site presents verified professional experience, education, technical capabilities and two academic case studies. English is the default language and visitors can switch to a complete Spanish version.
+The site presents professional experience, education, technical capabilities and two academic case studies. English is the default language and visitors can switch to a complete Spanish version.
 
 ## Technology
 
